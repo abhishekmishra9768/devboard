@@ -1,9 +1,11 @@
+# headless service
 apiVersion: v1
 kind: Service
 metadata:
   name: postgres
   namespace: devboard
 spec:
+  clusterIP: None
   selector:
     app: devboard-postgress
 
@@ -11,4 +13,3 @@ spec:
     - protocol: TCP
       port: 5432
       targetPort: 5432
-
